@@ -1,0 +1,6 @@
+{
+  "name": "Genera Automotriz",
+  "description": "Taller automotriz en Hermosillo, Sonora. Diagnóstico preciso, mantenimiento preventivo, frenos, suspensión, alineación y reparación con garantía.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
