@@ -30,7 +30,9 @@ import { MecanicaArtwork, SuspensionArtwork, WhatsAppIcon } from './components/S
 import { HermosilloMap } from './components/HermosilloMap';
 import {
   ABOUT_HIGHLIGHTS,
+  ABOUT_TEAM_FALLBACK_IMAGE,
   ABOUT_TEAM_IMAGE,
+  HERO_FALLBACK_IMAGE,
   HERO_IMAGE,
   NAV_LINKS,
   PHONE_DISPLAY,
@@ -104,6 +106,7 @@ export default function App() {
   const [message, setMessage] = useState('');
   const [formError, setFormError] = useState<string | null>(null);
   const [submittedWhatsAppUrl, setSubmittedWhatsAppUrl] = useState<string | null>(null);
+  const [failedServiceImages, setFailedServiceImages] = useState<Record<string, boolean>>({});
 
   // Close modal or mobile menu on Escape
   useEffect(() => {
@@ -275,11 +278,16 @@ export default function App() {
               src={HERO_IMAGE}
               alt="Vehículo moderno en elevador dentro del taller Genera Automotriz"
               referrerPolicy="no-referrer"
-              className="w-full h-full object-cover object-[78%_center] lg:object-right opacity-95"
+              onError={(e) => {
+                if (e.currentTarget.src !== HERO_FALLBACK_IMAGE) {
+                  e.currentTarget.src = HERO_FALLBACK_IMAGE;
+                }
+              }}
+              className="w-full h-full object-cover object-center lg:object-right opacity-95"
             />
-            {/* Multi-stop navy mask: covers left side cleanly for crisp Spanish headline legibility */}
+            {/* Multi-stop navy mask: ensures crisp Spanish headline legibility */}
             <div
-              className="absolute inset-0 bg-gradient-to-r from-[#071934] via-[#071934]/95 via-50% to-[#071934]/20 hidden lg:block"
+              className="absolute inset-0 bg-gradient-to-r from-[#071934]/95 via-[#071934]/80 via-44% to-[#071934]/15 hidden lg:block"
               aria-hidden="true"
             />
             <div
@@ -443,11 +451,18 @@ export default function App() {
                 >
                   {/* Top Media Frame */}
                   <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0F1E33]">
-                    {service.image ? (
+                    {service.image && !failedServiceImages[service.id] ? (
                       <img
                         src={service.image}
                         alt={service.title}
                         referrerPolicy="no-referrer"
+                        onError={(e) => {
+                          if (service.fallbackImage && e.currentTarget.src !== service.fallbackImage) {
+                            e.currentTarget.src = service.fallbackImage;
+                          } else {
+                            setFailedServiceImages((prev) => ({ ...prev, [service.id]: true }));
+                          }
+                        }}
                         className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
                       />
                     ) : service.artwork === 'mecanica' ? (
@@ -505,6 +520,11 @@ export default function App() {
                   src={ABOUT_TEAM_IMAGE}
                   alt="Equipo de técnicos especializados de Genera Automotriz en Hermosillo"
                   referrerPolicy="no-referrer"
+                  onError={(e) => {
+                    if (e.currentTarget.src !== ABOUT_TEAM_FALLBACK_IMAGE) {
+                      e.currentTarget.src = ABOUT_TEAM_FALLBACK_IMAGE;
+                    }
+                  }}
                   className="w-full h-full object-cover object-top"
                 />
               </div>
@@ -899,11 +919,21 @@ export default function App() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="relative h-48 sm:h-52 bg-[#0F1E33]">
-              {selectedService.image ? (
+              {selectedService.image && !failedServiceImages[selectedService.id] ? (
                 <img
                   src={selectedService.image}
                   alt={selectedService.title}
                   referrerPolicy="no-referrer"
+                  onError={(e) => {
+                    if (
+                      selectedService.fallbackImage &&
+                      e.currentTarget.src !== selectedService.fallbackImage
+                    ) {
+                      e.currentTarget.src = selectedService.fallbackImage;
+                    } else {
+                      setFailedServiceImages((prev) => ({ ...prev, [selectedService.id]: true }));
+                    }
+                  }}
                   className="w-full h-full object-cover"
                 />
               ) : selectedService.artwork === 'mecanica' ? (

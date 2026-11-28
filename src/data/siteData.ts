@@ -24,6 +24,7 @@ export interface ServiceItem {
   title: string;
   icon: 'monitor' | 'gear' | 'brake' | 'alignment' | 'oil' | 'suspension';
   image?: string;
+  fallbackImage?: string;
   artwork?: 'mecanica' | 'suspension';
   shortDescription: string;
   includes: string[];
@@ -43,8 +44,10 @@ export const WHATSAPP_DISPLAY = '(662) 433 0056';
 export const PHONE_DISPLAY = '(662) 433 0056';
 export const PHONE_HREF = 'tel:+526624330056';
 
-export const HERO_IMAGE = heroWorkshopImg;
-export const ABOUT_TEAM_IMAGE = aboutTeamImg;
+export const HERO_IMAGE = 'https://generamx.com/wp-content/uploads/2026/11/hero.webp';
+export const HERO_FALLBACK_IMAGE = heroWorkshopImg;
+export const ABOUT_TEAM_IMAGE = 'https://generamx.com/wp-content/uploads/2026/11/personal.webp';
+export const ABOUT_TEAM_FALLBACK_IMAGE = aboutTeamImg;
 
 export const NAV_LINKS = [
   { label: 'Inicio', href: '#inicio' },
@@ -114,7 +117,8 @@ export const SERVICES: ServiceItem[] = [
     id: 'diagnostico-computarizado',
     title: 'Diagnóstico Computarizado',
     icon: 'monitor',
-    image: serviceDiagnosticoImg,
+    image: 'https://generamx.com/wp-content/uploads/2026/11/diagnostico-computarizado.webp',
+    fallbackImage: serviceDiagnosticoImg,
     shortDescription:
       'Escaneo electrónico avanzado e interpretación de fallas en motor, transmisión, ABS, bolsas de aire y sistemas eléctricos.',
     includes: [
@@ -128,6 +132,7 @@ export const SERVICES: ServiceItem[] = [
     id: 'mecanica-general',
     title: 'Mecánica General',
     icon: 'gear',
+    image: 'https://generamx.com/wp-content/uploads/2026/11/mecanica-general.webp',
     artwork: 'mecanica',
     shortDescription:
       'Reparación y mantenimiento correctivo y preventivo para motor, enfriamiento, banda de distribución y transmisión.',
@@ -142,7 +147,8 @@ export const SERVICES: ServiceItem[] = [
     id: 'frenos',
     title: 'Frenos',
     icon: 'brake',
-    image: serviceFrenosImg,
+    image: 'https://generamx.com/wp-content/uploads/2026/11/frenos.webp',
+    fallbackImage: serviceFrenosImg,
     shortDescription:
       'Inspección, cambio de balatas, rectificado de discos, purga de líquido y servicio completo al sistema de frenado.',
     includes: [
@@ -156,7 +162,8 @@ export const SERVICES: ServiceItem[] = [
     id: 'alineacion-balanceo',
     title: 'Alineación y Balanceo',
     icon: 'alignment',
-    image: serviceAlineacionImg,
+    image: 'https://generamx.com/wp-content/uploads/2026/11/alineacion-y-balanceo.webp',
+    fallbackImage: serviceAlineacionImg,
     shortDescription:
       'Ajuste preciso de geometría y balanceo computarizado para evitar vibraciones y prolongar la vida útil de tus llantas.',
     includes: [
@@ -170,7 +177,8 @@ export const SERVICES: ServiceItem[] = [
     id: 'cambio-aceite',
     title: 'Cambio de Aceite y Mantenimiento',
     icon: 'oil',
-    image: serviceAceiteImg,
+    image: 'https://generamx.com/wp-content/uploads/2026/11/cambio-de-aceite.webp',
+    fallbackImage: serviceAceiteImg,
     shortDescription:
       'Lubricantes sintéticos y semisintéticos de alta calidad junto con cambio de filtros y revisión de fluidos esenciales.',
     includes: [
@@ -184,6 +192,7 @@ export const SERVICES: ServiceItem[] = [
     id: 'suspension',
     title: 'Suspensión',
     icon: 'suspension',
+    image: 'https://generamx.com/wp-content/uploads/2026/11/suspension.webp',
     artwork: 'suspension',
     shortDescription:
       'Diagnóstico y reemplazo de amortiguadores, horquillas, rótulas, bujes y soportes para un manejo estable y seguro.',
