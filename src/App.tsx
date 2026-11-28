@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   Award,
@@ -108,6 +108,9 @@ export default function App() {
   const [submittedWhatsAppUrl, setSubmittedWhatsAppUrl] = useState<string | null>(null);
   const [failedServiceImages, setFailedServiceImages] = useState<Record<string, boolean>>({});
 
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [isEmbedded, setIsEmbedded] = useState(false);
+
   // Close modal or mobile menu on Escape
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -118,6 +121,41 @@ export default function App() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  // Notify parent window of exact content height when embedded inside an iframe (e.g. WordPress/Elementor)
+  useEffect(() => {
+    let embedded = false;
+    try {
+      embedded = window.self !== window.top;
+    } catch {
+      embedded = true;
+    }
+    setIsEmbedded(embedded);
+    if (!embedded) return;
+
+    const sendHeight = () => {
+      const el = rootRef.current;
+      if (!el) return;
+      const height = Math.ceil(el.getBoundingClientRect().height);
+      if (height > 0) {
+        window.parent.postMessage({ type: 'GENERA_IFRAME_HEIGHT', height }, '*');
+      }
+    };
+
+    sendHeight();
+    const observer = new ResizeObserver(() => sendHeight());
+    if (rootRef.current) {
+      observer.observe(rootRef.current);
+    }
+    window.addEventListener('load', sendHeight);
+    window.addEventListener('resize', sendHeight);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('load', sendHeight);
+      window.removeEventListener('resize', sendHeight);
+    };
   }, []);
 
   const handlePrevTestimonial = () => {
@@ -176,7 +214,10 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F4F7FB] text-[#0F2440]">
+    <div
+      ref={rootRef}
+      className={`${isEmbedded ? '' : 'min-h-screen'} flex flex-col bg-[#F4F7FB] text-[#0F2440]`}
+    >
       {/* TOP NAVIGATION BAR */}
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E6EEF7]">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 h-[68px] sm:h-[74px] flex items-center justify-between gap-4">
@@ -219,7 +260,7 @@ export default function App() {
               href={buildWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-lg bg-[#17B554] hover:bg-[#139B47] active:scale-[0.99] text-white font-display font-bold text-[13px] sm:text-[13.5px] whitespace-nowrap shrink-0 shadow-sm transition-all min-h-[40px]"
+              className="hidden sm:inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-lg bg-[#17B554] hover:bg-[#139B47] active:scale-[0.99] text-white font-display font-bold text-[13px] sm:text-[13.5px] whitespace-nowrap shrink-0 shadow-sm transition-all min-h-[40px]"
             >
               <WhatsAppIcon className="w-4 h-4 shrink-0" />
               <span>Agenda tu cita</span>
