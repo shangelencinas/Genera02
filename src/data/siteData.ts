@@ -1,3 +1,10 @@
+import heroWorkshopImg from '../assets/images/hero_workshop_suv_1795807195822.jpg';
+import aboutTeamImg from '../assets/images/about_team_workshop_1795807197928.jpg';
+import serviceDiagnosticoImg from '../assets/images/service_diagnostico_1795807197225.jpg';
+import serviceFrenosImg from '../assets/images/service_frenos_1795807197067.jpg';
+import serviceAlineacionImg from '../assets/images/service_alineacion_1795807197569.jpg';
+import serviceAceiteImg from '../assets/images/service_aceite_1795807197707.jpg';
+
 export interface ValueProp {
   id: string;
   title: string;
@@ -36,8 +43,8 @@ export const WHATSAPP_DISPLAY = '(662) 433 0056';
 export const PHONE_DISPLAY = '(662) 433 0056';
 export const PHONE_HREF = 'tel:+526624330056';
 
-export const HERO_IMAGE = '/src/assets/images/hero_workshop_suv_1795807195822.jpg';
-export const ABOUT_TEAM_IMAGE = '/src/assets/images/about_team_workshop_1795807197928.jpg';
+export const HERO_IMAGE = heroWorkshopImg;
+export const ABOUT_TEAM_IMAGE = aboutTeamImg;
 
 export const NAV_LINKS = [
   { label: 'Inicio', href: '#inicio' },
@@ -107,7 +114,7 @@ export const SERVICES: ServiceItem[] = [
     id: 'diagnostico-computarizado',
     title: 'Diagnóstico Computarizado',
     icon: 'monitor',
-    image: '/src/assets/images/service_diagnostico_1795807197225.jpg',
+    image: serviceDiagnosticoImg,
     shortDescription:
       'Escaneo electrónico avanzado e interpretación de fallas en motor, transmisión, ABS, bolsas de aire y sistemas eléctricos.',
     includes: [
@@ -135,7 +142,7 @@ export const SERVICES: ServiceItem[] = [
     id: 'frenos',
     title: 'Frenos',
     icon: 'brake',
-    image: '/src/assets/images/service_frenos_1795807197067.jpg',
+    image: serviceFrenosImg,
     shortDescription:
       'Inspección, cambio de balatas, rectificado de discos, purga de líquido y servicio completo al sistema de frenado.',
     includes: [
@@ -149,7 +156,7 @@ export const SERVICES: ServiceItem[] = [
     id: 'alineacion-balanceo',
     title: 'Alineación y Balanceo',
     icon: 'alignment',
-    image: '/src/assets/images/service_alineacion_1795807197569.jpg',
+    image: serviceAlineacionImg,
     shortDescription:
       'Ajuste preciso de geometría y balanceo computarizado para evitar vibraciones y prolongar la vida útil de tus llantas.',
     includes: [
@@ -163,7 +170,7 @@ export const SERVICES: ServiceItem[] = [
     id: 'cambio-aceite',
     title: 'Cambio de Aceite y Mantenimiento',
     icon: 'oil',
-    image: '/src/assets/images/service_aceite_1795807197707.jpg',
+    image: serviceAceiteImg,
     shortDescription:
       'Lubricantes sintéticos y semisintéticos de alta calidad junto con cambio de filtros y revisión de fluidos esenciales.',
     includes: [
